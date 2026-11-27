@@ -5,17 +5,21 @@
   "scripts": {
     "cy:open": "cypress open --e2e",
     "test": "cypress run --e2e",
-    "test:smoke": "cypress run --e2e --env tags=@smoke",
-    "allure:clean": "node -e \"['allure-results','allure-report'].forEach(d=>require('fs').rmSync(d,{recursive:true,force:true}))\"",
-    "allure:generate": "allure generate ./allure-results",
+    "test:smoke": "node scripts/executar.js --expose tags=@smoke",
+    "test:report": "node scripts/executar.js",
+    "test:report:sem-prints": "node scripts/executar.js --expose evidencia=nenhuma",
+    "allure:generate": "allure generate ./allure-results --clean",
     "allure:open": "allure open ./allure-report",
-    "test:report": "npm run allure:clean && npm test; npm run allure:generate"
+    "allure:dashboard": "allure open ./allure-report/dashboard",
+    "historico": "node scripts/servidor-historico.js",
+    "historico:arquivar": "node scripts/arquivar-relatorio.js"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "allure": "^3.33.0",
     "allure-cypress": "^3.14.0",
+    "allure-js-commons": "^3.14.0",
     "cypress": "^16.3.0",
     "cypress-on-fix": "^1.1.0",
     "esbuild": "^0.28.2"

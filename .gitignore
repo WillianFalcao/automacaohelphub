@@ -35,3 +35,6 @@ dist/
 # Cucumber
 cucumber-report*
 reports/
+
+# Histórico de relatórios (prints e vídeos ocupam espaço)
+historico/
